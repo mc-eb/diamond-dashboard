@@ -1,0 +1,66 @@
+/* styles.css */
+
+/* Dashboard grid layout */
+#dashboard {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 20px;
+  justify-items: center;
+  align-items: start;
+}
+
+/* Each chart container */
+.chart {
+  width: 100%;
+  max-width: 600px;
+}
+
+/* Legend */
+#legend {
+  grid-column: 1 / span 2;
+  display: flex;
+  justify-content: center;
+}
+
+/* Tooltip */
+#tooltip {
+  position: absolute;
+  opacity: 0;
+  background: #eee;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  padding: 6px 10px;
+  font-size: 12px;
+  pointer-events: none;
+  box-shadow: 0px 2px 6px rgba(0,0,0,0.2);
+}
+
+/* Navigation bar at bottom*/
+nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: #111;
+  padding: 10px 20px;
+  z-index: 1000;
+}
+
+nav a {
+  margin-right: 15px;
+  text-decoration: none;
+  color: #fff;
+  font-weight: bold;
+}
+
+nav a:hover {
+  color: #ffcc00;
+}
+
+/* Push dashboard down so nav doesn’t overlap */
+body {
+  margin: 0;
+  padding-top: 50px;
+  box-sizing: border-box;
+}

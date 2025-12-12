@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>D3 Intro Project</title>
+
+        <!-- Load the D3 library -->
+        <script src="https://d3js.org/d3.v7.min.js"></script>
+
+        <!-- External stylesheet -->
+        <link rel="stylesheet" href="styles.css">
+    </head>
+    
+    <body>
+        <div id="dashboard">
+            <div class="chart" id="bar"></div>  
+
+            <div class="chart" id="heatmap">
+                <div id="heatmap-controls">
+                    <label for="groupBy">Group by:</label>
+                    <select id="groupBy">
+                        <option value="clarity">Clarity</option>
+                        <option value="color">Color</option>
+                    </select>
+                </div>
+                <div id="grouped-bar-chart"></div>  <!-- grouped bar chart -->
+                <div id="tooltip"
+                    style="position:absolute; opacity:0; background:white; border:1px solid #ccc;
+                        padding:6px; border-radius:4px; pointer-events:none;"></div>
+            </div>
+
+            <div class="chart" id="scatter"></div>          <!-- scatter plot container -->
+            <div class="chart" id="scatterDepth"></div>     <!-- scatter plot (Depth) container -->
+
+            <div id="legend"></div>                         <!-- legend container --> 
+        </div>
+
+        <div id="tooltip"></div> <!-- tooltip created here -->
+
+        <!-- Navigation bar at bottom -->
+        <nav>
+            <a href="index.html">Visualization</a>
+            <a href="diamond_documentation.html" target="_blank">Documentation</a>
+            <a href="https://www.youtube.com/embed/YAwRQMYoQ0Q" target="_blank">Video Demo</a>
+        </nav>
+
+        <script src="app.js"></script>   <!-- link to JS code -->
+    </body>
+</html>

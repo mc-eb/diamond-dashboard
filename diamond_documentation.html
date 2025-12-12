@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Diamond Visualization Documentation</title>
+    <link rel="stylesheet" href="diamondStyle.css">
+</head>
+<body>
+  <div class="wrapper">
+    <h1>Diamond Dataset Visualization Documentation</h1>
+
+    <nav>
+      <a href="#data-dictionary">Data Dictionary</a>
+      <a href="#design-sketches">Design Sketches</a>
+      <a href="#findings">Findings</a>
+      <a href="#video">Video Demo</a>
+    </nav>
+
+    <p>
+      This documentation explains the design process, rationale, and insights behind the diamond dataset dashboard.
+      It combines sketches, methodology, and final findings to show how visualization choices were made and what
+      they reveal about diamond pricing.
+    </p>
+
+    <h2 id="data-dictionary">Diamond Dataset: Data Dictionary</h2>
+    <p>
+      This table documents each attribute in the dataset, its type, and description. 
+      It ensures clarity for anyone reading the documentation and supports reproducibility.
+    </p>
+
+    <table>
+      <thead>
+        <tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>carat</td><td>Numeric</td><td>Weight of the diamond in carats (1 carat = 0.2 grams).</td></tr>
+        <tr><td>cut</td><td>Categorical (ordinal)</td><td>Quality of the diamond’s cut. Ordered levels: Fair, Good, Very Good, Premium, Ideal.</td></tr>
+        <tr><td>color</td><td>Categorical (ordinal)</td><td>Diamond color grade, ranging from D (colorless, best) to J (light yellow, lower quality).</td></tr>
+        <tr><td>clarity</td><td>Categorical (ordinal)</td><td>Measure of internal flaws and external blemishes. Ordered levels: I1, SI2, SI1, VS2, VS1, VVS2, VVS1, IF.</td></tr>
+        <tr><td>depth</td><td>Numeric (%)</td><td>Total depth percentage = (z ÷ mean(x,y)) × 100. Typical range ~58–63%.</td></tr>
+        <tr><td>table</td><td>Numeric (%)</td><td>Width of the diamond’s top facet relative to its widest point. Typical range ~50–70%.</td></tr>
+        <tr><td>price</td><td>Numeric ($)</td><td>Price of the diamond in US dollars.</td></tr>
+        <tr><td>x</td><td>Numeric (mm)</td><td>Length of the diamond in millimeters.</td></tr>
+        <tr><td>y</td><td>Numeric (mm)</td><td>Width of the diamond in millimeters.</td></tr>
+        <tr><td>z</td><td>Numeric (mm)</td><td>Depth of the diamond in millimeters.</td></tr>
+      </tbody>
+    </table>
+
+    <p>
+      The dataset initially contained 53,940 entries. After cleaning in R (removing entries with zero values in x, y, or z),
+      53,055 valid entries remained for analysis.
+    </p>
+
+    <h2>Methodology</h2>
+    <p>
+      Data cleaning was performed in R, removing invalid entries and ensuring consistent categorical ordering.
+      Visualizations were built in D3.js, with a focus on interpretability and reproducibility. Regression lines
+      were added to scatterplots to highlight trends.
+    </p>
+
+    <h2>Rationale of Design Choices</h2>
+    <ul>
+      <li><strong>Color encoding:</strong> Cut categories are consistently colored across all charts for coherence.</li>
+      <li><strong>Grouped bar chart:</strong> Replaced heatmap to make differences in average price per carat more obvious.</li>
+      <li><strong>Scatterplots:</strong> Show relationships between carat/price and depth/price, with regression lines for clarity.</li>
+      <li><strong>Layout:</strong> 2×2 grid ensures balance and easy comparison, with a shared legend for consistency.</li>
+    </ul>
+
+    <h2 id="findings">Findings</h2>
+    <p>Key insights from the visualizations include:</p>
+    <ul>
+      <li>Ideal and Premium cuts dominate the distribution of diamonds.</li>
+      <li>Average price per carat varies by clarity within each cut.</li>
+      <li>Carat strongly predicts price, while depth has a weaker relationship.</li>
+      <li>Very few diamonds are graded "Fair
+
+  <section id="design-sketches">
+    <h2>Design Sketches & Insights</h2>
+    <p>
+      These sketches were created during the planning phase of the diamond dashboard. They guided
+      decisions about chart types, encodings, and layout before implementation. Each sketch reflects
+      a design idea that shaped the final visualization choices.
+    </p>
+
+    <div class="sketch">
+      <h3>Cut Frequency Sketch</h3>
+      <img src="barGraphSketch.jpg" alt="Cut frequency bar chart sketch">
+      <p>This sketch shows the design plan for the distribution of diamond cuts and overlays an average price line.</p>
+    </div>
+
+    <div class="sketch">
+      <h3>Price Per Carat Grid</h3>
+      <img src="heatMapSketch.jpg" alt="Grid of price per carat by cut and clarity">
+      <p>Originally planned as a heatmap, this sketch led to the grouped bar chart comparing cut and clarity combinations.</p>
+    </div>
+
+    <div class="sketch">
+      <h3>Scatterplot Comparison</h3>
+      <img src="scatterPlotSketch.jpg" alt="Carat vs Price and Volume vs Price scatterplots">
+      <p>This sketch outlined scatterplots examining carat vs. price and depth vs. price, influencing the final scatterplots.</p>
+    </div>
+
+    <div class="sketch">
+      <h3>Dashboard Wireframe</h3>
+      <img src="layoutSketch.jpg" alt="Wireframe layout for dashboard controls and chart selection">
+      <p>Outlines the planned layout for chart selection, dropdown filters, and reset functionality. It guided the dashboard structure.</p>
+    </div>
+
+    <h3>Key Insights</h3>
+    <ul>
+      <li>Ideal and Premium cuts dominate both frequency and price performance.</li>
+      <li>Higher clarity grades yield higher average price per carat than lower grades.</li>
+      <li>Colorless diamonds (D–F) command higher prices per carat compared to lower grades (I–J).</li>
+      <li>Carat size strongly predicts price, with each additional carat adding thousands of dollars.</li>
+      <li>Depth percentage shows only a weak relationship with price, confirming it is less influential.</li>
+      <li>Cross‑chart comparisons reveal trade‑offs between size and clarity.</li>
+    </ul>
+  </section>
+
+  <h2 id="video">Video Demonstration</h2>
+  <div class="video-container">
+    <iframe width="560" height="315"
+      src="https://www.youtube.com/embed/YAwRQMYoQ0Q"
+      frameborder="0" allowfullscreen></iframe>
+  </div>
+
+  <h2>Limitations</h2>
+  <p>
+    The dataset reflects a snapshot of diamond pricing and does not account for market fluctuations,
+    certification differences, or retail markups. Depth and table percentages are simplified measures
+    and may not capture all aspects of cut quality.
+  </p>
+
+  <h2>Future Work</h2>
+  <p>
+    Future improvements could include interactive filters for color and clarity, additional attributes
+    such as fluorescence, and integration with live pricing data to reflect current market trends.
+  </p>
+
+  <footer>
+    <p>Created by MaryClare Burch — December 2025</p>
+    <p><a href="index.html">Back to Dashboard</a></p>
+  </footer>
+</body>
+</html>
+    
